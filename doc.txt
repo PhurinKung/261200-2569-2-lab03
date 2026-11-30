@@ -1,0 +1,41 @@
+in class RPGCharacter:
+    private String name; -> ชื่อตัวละคร
+    private int level; -> เลเวล
+    private double hp; -> เลือด
+    private int mana; -> มานา
+    private  double maxHp; -> เลือดสูงสุด
+    private int maxMana; -> มานาสูงสุด
+    private double runSpeed; -> ความว่องไว
+    private  double baseRunSpeed; -> ความว่องไวพื้นฐาน
+    private Shield equipedShield; -> โล่ที่สวมใส่
+    private Sword equipedSword; -> ดาบที่สวมใส่
+
+    RPGCharacter(String name) -> constructor method to create character
+    void show() -> แสดงสถานะตัวละคร
+    void equipShield(Shield s) -> ใส่โล่ให้ตัวละคร โดยรับค่าโล่ที่จะใส่
+    void equipSword(Sword s) -> ใส่ดาบให้ตัวละคร โดยรับค่าดาบที่จะใส่
+    public void upgradeSword() -> อัปเลเวลดาบที่ตัวละครสวมใส่อยู่ 1 เลเวล
+    public void upgradeShield() -> อัปเลเวลโล่ที่ตัวละครสวมใส่อยู่ 1 เลเวล
+    private void updateRunSpeed() -> คำนวณความว่องไว จากโล่และดาบที่สวมอยู่
+    void useSpell() -> ฮีลเลือด +10 hp โดยใช้ 5 mana
+    void levelUp() -> อัปเลเวลตัวละคร เลือดสูงสุดและมานาสูงสุดเพิ่มขึ้น และค่าทั้งสองกลับมาเต็มหลอด
+    void died() -> ตัวละครตาย อาวุธและโล่หาย เวลคงเดิม ความไวกลับไปเริ่มต้น
+    void attack(RPGCharacter x) -> ตีตัวละคร โดยคำนวณดาเมจและความเสียหายจากโล่ของ x กับดาบของตัวละครโดยถ้าตีจนอีกฝ่ายตายเวลจะอัป
+
+in class Shield:
+    private int level; -> เลเวลโล่
+    private double defense; -> ค่าพลังป้องกัน
+
+    Shield() -> constructor method สร้างโล่เวล1 ค่าป้องกันเริ่มต้นเป็น 10
+    public void levelUp() -> อัปเวลโล่ บวกค่าพลังป้องกัน
+    public int getLevel() -> คืนค่าเลเวลโล่
+    public double getDefense() -> คืนค่าพลังป้องกัน
+
+in class Sword:
+    private int level; -> เลเวลดาบ
+    private double damage; -> ค่าพลังโจมตี
+
+    Sword() -> constructor method สร้างดาบเวล1 พลังโจมตีเริ่มต้นเป็น 20
+    public void levelUp() -> อัปเวลดาบ บวกค่าพลังโจมตี
+    public int getLevel() -> คืนค่าเลเวลดาบ
+    public double getDamage() -> คืนค่าพลังโจมตี
